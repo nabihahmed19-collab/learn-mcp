@@ -1,0 +1,14 @@
+/**
+ * An error the model can act on: what failed, and what to try next.
+ * It is a normal tool result with isError set, so the model reads it. A thrown
+ * exception would tell the model nothing useful.
+ */
+export function toolError(text: string) {
+	return { isError: true as const, content: [{ type: "text" as const, text }] };
+}
+
+export function noteNotFound(id: string) {
+	return toolError(
+		`No note found with id '${id}'. Check the ID or call list_notes to see available note IDs.`,
+	);
+}

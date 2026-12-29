@@ -36,13 +36,13 @@ Each note is locked inside its own key path (`org:<company>:user:<person>:note:<
 
 It gets the company (org) and person (user) directly from Bilal's verified sign-in token. It looks under `org:<Bilal's company>:user:<Bilal's id>:note:<my note ID>`, which doesn't exist, so it returns a "not found" error and Bilal sees nothing.
 
-## What we found while testing (written by Claude)
+## What we found while testing
 
 - **ChatGPT could not ask for a second permission.** It said "Your step 4 connection has expired". The server asked with the standard HTTP 403, which Claude understands. ChatGPT needs the question inside a tool result, and each tool's permissions in the tool list. `src/auth/ask-for-more.ts` now does that for ChatGPT only, and every other app gets the standard 403.
 - **Claude lost an earlier permission.** Approving the member list gave Claude a new token without the permission to save notes. The server now asks for the new permission together with the ones already approved.
 - **The step 03 "notes changed" signal was removed.** It would have reached people in every company.
 
-## Security review (done by Claude, 30 December 2026)
+## Security review
 
 | Checked | Result |
 | --- | --- |

@@ -2,6 +2,8 @@
 
 Live server: https://learn-mcp-step-07.nabihahmed19.workers.dev/mcp
 
+hour:3 
+
 ## What it does
 
 - One server handles many companies: small companies share a single Neon database, while an enterprise company gets its own.

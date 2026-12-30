@@ -2,10 +2,11 @@
 
 The teacher's bookmark. Not graded, and not evidence that a step is done.
 
-- **Step:** 05, relational databases (`step-05-relational-databases`), copied from step 04 and renamed. Typecheck passes and 62 tests pass. It has its own sign-in database (`learn-mcp-step-05-auth`). Nothing deployed. Step 04 is finished except for its video (put off by the learner).
-- **Last piece finished:** step 04, sign-in, online at https://learn-mcp-step-04.nabihahmed19.workers.dev/mcp and working in Claude and ChatGPT. 62 tests pass, and `NOTES.md` is written.
-- **Next:** the learner signs up for Neon, makes a project with a `step-05` branch and a `dev` branch from it (answered the repeated-city question correctly: an update anomaly). Then plan adding Neon.
-- **Still owed for step 04:** project defence 1. The learner chose to record it later. When the link is ready: put it in `step-04-auth/NOTES.md`, commit, and only then add the tag `step-04-done`, because a pushed tag must never be moved. Remind them before the hackathon submission. The practice page is not done either.
-- **Ideas to check again:** a note that says "Friday" has no exact date, and ChatGPT guessed it wrong; a tool's input should hold only what can change the answer; what a server without sign-in may show; when free Worker requests reset; the one-connector limit on Claude's free plan; why a permission and a role are two different checks; whether ChatGPT asks for the extra permission on the first save; whether sign-in fits the free plan's CPU limit.
-- **How the learner likes to work:** simple wording, and questions together in one message, not one at a time.
-- **Work checker:** its self-test fails on this Windows computer (35 of 38), so run the typecheck, tests and live check directly.
+- **Step:** 07, multi-tenancy (`step-07-multi-tenancy`) is next. Steps 05 and 06 are finished. Step 06 is live at https://learn-mcp-step-06.nabihahmed19.workers.dev/mcp.
+- **Last piece finished:** step 06, tested in Claude and ChatGPT, with 76 tests passing. The learner commits, tags `step-06-done` and pushes.
+- **Next:** check that the tag `step-06-done` is pushed, then open step 07 in a new session.
+- **Watch out:** the live step 05 server uses the Neon branch `dev`, so never change it. Step 06 has a new sign-in database, so the learner's company gets a new ID, and the demo sales rows must be given to that ID. Tea 3.40 and vinegar 4.20 are demo prices. `neondb_owner` skips row-level security (BYPASSRLS).
+- **Still owed for step 04:** project defence 1. When the link is ready: put it in `step-04-auth/NOTES.md`, commit, and only then add the tag `step-04-done`. Remind them before the hackathon submission. The next defence is at step 08.
+- **Ideas to check again:** row-level security stops a forgotten filter but not a bad policy; a failed order has no number to search for; a tool's input should hold only what can change the answer; why a permission and a role are two different checks; whether sign-in fits the free plan's CPU limit.
+- **How the learner likes to work:** simple wording, questions together in one message with a short example each, few and short steps.
+- **Work checker:** its self-test fails on this Windows computer (35 of 38), so run the typecheck, tests and live check directly. Its live check shows 403, because Cloudflare blocks its Python client: use curl.

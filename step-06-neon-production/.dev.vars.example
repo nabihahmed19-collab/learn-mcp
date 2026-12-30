@@ -1,0 +1,14 @@
+# Copy this file to .dev.vars, which git ignores, and put the real values there.
+
+# A long random value. Make one with:
+# node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET="replace-me"
+
+# The owner's connection strings, only for the scripts. The Worker never gets them.
+# The Neon branch step-06-dev:
+DATABASE_URL="replace-me"
+# The Neon branch step-06, which the live server uses:
+PRODUCTION_DATABASE_URL="replace-me"
+
+# The dev branch as the connector role. `npm run db:connector` writes this line.
+CONNECTOR_DATABASE_URL="replace-me"

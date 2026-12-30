@@ -1,0 +1,2 @@
+# These hold a database password for a moment, while a Hyperdrive config is made.
+hyperdrive*.json

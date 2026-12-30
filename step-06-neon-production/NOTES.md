@@ -1,7 +1,7 @@
 # Step 06 notes: Production data tools on Neon
 
 Live server: https://learn-mcp-step-06.nabihahmed19.workers.dev/mcp
-
+hours: 2
 ## Decisions
 
 - Normal members can record orders since it is part of everyday work.

@@ -1,6 +1,7 @@
 # Step 10 notes
 
 Live server: https://learn-mcp-step-10.nabihahmed19.workers.dev/mcp
+Defence video: https://drive.google.com/file/d/1eWgy_LTnThSS5Ttf8hRX8LkUr7h5HxuZ/view?usp=sharing
 
 ## What I built
 

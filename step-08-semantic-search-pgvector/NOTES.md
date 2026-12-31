@@ -1,6 +1,7 @@
 # Step 08 notes
 
 Live server: https://learn-mcp-step-08.nabihahmed19.workers.dev/mcp
+Defence video: https://drive.google.com/file/d/1OumoBMqMec6-MzIDzAzziVDVTaILNFQv/view?usp=sharing
 
 ## What I built
 

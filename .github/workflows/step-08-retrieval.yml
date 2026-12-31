@@ -1,0 +1,56 @@
+# Measures step 08's policy search on every change, and fails if it finds fewer right rules, or
+# abstains less often, than step-08-semantic-search-pgvector/evals/baseline.json says.
+# It needs no secrets: the databases are empty ones that live only for this run, and the test
+# embedder makes the vectors without calling Workers AI.
+name: Step 08 retrieval questions
+
+on:
+  push:
+    paths:
+      - "step-08-semantic-search-pgvector/**"
+      - ".github/workflows/step-08-retrieval.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    # Two servers, as in real life: one shared database, and one dedicated to a single company.
+    services:
+      shared:
+        image: pgvector/pgvector:1.0.0-pg17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      enterprise:
+        image: pgvector/pgvector:1.0.0-pg17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
+      - run: npm ci
+      - name: Point the scripts at the throwaway databases
+        run: |
+          echo 'DATABASE_URL="postgres://postgres:ci-only@localhost:5432/postgres"' > .dev.vars
+          echo 'ENTERPRISE_DATABASE_URL="postgres://postgres:ci-only@localhost:5433/postgres"' >> .dev.vars
+      - run: npm run db:migrate
+      # The questions run as the server's own role, so row-level security applies to them too.
+      - run: npm run db:connector
+      - name: Ask the twelve questions
+        run: npm run eval:retrieval
+        env:
+          EMBEDDER: test

@@ -3,7 +3,7 @@
 Live server: https://learn-mcp-step-04.nabihahmed19.workers.dev/mcp
 Route: FDE Hackathon
 Hours: total 3
-Defence video: pending, I will record it later and add the link here
+Defence video: https://drive.google.com/file/d/12qeJs45KgUjqfPK3SQZzIRp0Rqy0T0tP/view?usp=sharing
 
 ## What I built and how to run it
 

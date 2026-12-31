@@ -1,0 +1,27 @@
+# Copy this file to .dev.vars, which git ignores, and put the real values there.
+
+# A long random value. Make one with:
+# node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET="replace-me"
+# The live server has its own secret, in .dev.vars.production.json (also ignored by git):
+# { "BETTER_AUTH_SECRET": "another long random value" }. `npm run deploy:first` sends it once.
+
+# The owner's connection strings, only for the scripts. The Worker never gets them.
+# The shared database: the Neon branches step-12-dev, and step-12 for the live server
+DATABASE_URL="replace-me"
+PRODUCTION_DATABASE_URL="replace-me"
+# The dedicated database: another Neon project, with its own dev and main branches
+ENTERPRISE_DATABASE_URL="replace-me"
+ENTERPRISE_PRODUCTION_DATABASE_URL="replace-me"
+
+# The dev branches as the connector role. `npm run db:connector` writes these lines.
+CONNECTOR_DATABASE_URL="replace-me"
+ENTERPRISE_CONNECTOR_DATABASE_URL="replace-me"
+
+# For the scripts that embed policies on this computer. The live server needs neither: it has the
+# AI binding. The token must not be called CLOUDFLARE_API_TOKEN, because cf would deploy with it.
+WORKERS_AI_ACCOUNT_ID="replace-me"
+WORKERS_AI_API_TOKEN="replace-me"
+# The two companies whose policies `npm run embed` loads (IDs from the sign-in database)
+ALI_ORG_ID="replace-me"
+MEGA_ORG_ID="replace-me"

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light dark" />
+<style>
+	:root { --ink: var(--color-text-primary, #0f1111); --sub: var(--color-text-secondary, #5a6270); --line: var(--color-border-default, #e3e6ea); }
+	html, body { margin: 0; background: transparent; color: var(--ink); font: 14px system-ui, sans-serif; }
+	table { width: 100%; border-collapse: collapse; }
+	th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+	th { color: var(--sub); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+	.total { text-align: right; font-variant-numeric: tabular-nums; }
+	.empty, .more { color: var(--sub); padding: 10px; }
+</style>
+<div id="root"></div>
+<script type="module" src="./orders-table.tsx"></script>

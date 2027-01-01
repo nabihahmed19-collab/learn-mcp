@@ -1,0 +1,9 @@
+order_ref,order_date,customer,product,quantity,unit_price
+OLD-001,2025-03-01,Ali Traders,Rice 5kg,10,9.00
+OLD-002,2025-03-04,Omar Mart,Tea 250g,25,2.80
+OLD-003,2025-03-09,Sara Stores,Rcie 5kg,5,9.00
+OLD-004,2025-03-15,Ali Traders,Olive oil 1L,12,3.75
+OLD-005,2025-02-30,Omar Mart,Rice 5kg,8,9.00
+OLD-006,2025-04-02,Sara Stores,Vinegar 500ml,30,3.60
+OLD-007,2025-04-10,Bilal Shop,Tea 250g,6,2.80
+OLD-008,2025-04-18,Omar Mart,Rice 5kg,ten,9.20

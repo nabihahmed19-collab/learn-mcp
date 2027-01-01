@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light dark" />
+<style>
+	:root { --ink: var(--color-text-primary, #0f1111); --sub: var(--color-text-secondary, #5a6270); --bar: var(--color-accent, #3b6fe0); --line: var(--color-border-default, #e3e6ea); }
+	@media (prefers-color-scheme: dark) { :root { --ink: var(--color-text-primary, #f0f2f4); --sub: var(--color-text-secondary, #a5adb8); --line: var(--color-border-default, #3a4048); } }
+	html, body { margin: 0; background: transparent; color: var(--ink); font: 14px system-ui, sans-serif; }
+	#root { padding: 10px; }
+	.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+	.title { font-weight: 600; }
+	.label { border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; font-size: 12px; white-space: nowrap; }
+	.step, .empty, .note { color: var(--sub); font-size: 12px; margin-top: 6px; }
+	.track { background: var(--line); border-radius: 3px; height: 8px; overflow: hidden; margin-top: 8px; }
+	.fill { background: var(--bar); height: 100%; transition: width 0.3s; }
+	.total { font-size: 20px; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+	table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+	caption { text-align: left; color: var(--sub); font-size: 12px; padding: 4px 0; }
+	td { border-top: 1px solid var(--line); padding: 4px 0; }
+	td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+<div id="root"></div>
+<script type="module" src="./task-status.tsx"></script>

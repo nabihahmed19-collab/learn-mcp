@@ -1,0 +1,14 @@
+[
+	{ "company": "ali-traders", "question": "How much can I knock off the price without checking with my boss?", "expect": { "document": "discounts", "line": 3 } },
+	{ "company": "ali-traders", "question": "Can I give a new customer 15% off?", "expect": { "document": "discounts", "line": 5 } },
+	{ "company": "ali-traders", "question": "The customer opened the rice bag and now wants to give it back. Is that okay?", "expect": { "document": "returns", "line": 4 } },
+	{ "company": "ali-traders", "question": "How soon does a shop have to tell us that something arrived broken?", "expect": { "document": "returns", "line": 6 } },
+	{ "company": "ali-traders", "question": "A client still owes us for an overdue invoice. May they order again?", "expect": { "document": "credit-terms", "line": 5 } },
+	{ "company": "ali-traders", "question": "Where can visitors park their cars at our office?", "expect": "abstain" },
+	{ "company": "megamart", "question": "How much can I knock off the price without checking with my boss?", "expect": { "document": "discounts", "line": 3 } },
+	{ "company": "megamart", "question": "Is there a cheaper price for buying a very large quantity?", "expect": { "document": "discounts", "line": 5 } },
+	{ "company": "megamart", "question": "A shopper already opened the box. Do they get their money back?", "expect": { "document": "returns", "line": 4 } },
+	{ "company": "megamart", "question": "Who pays the truck when goods are sent back to us?", "expect": { "document": "returns", "line": 6 } },
+	{ "company": "megamart", "question": "What happens when a client pays after the deadline?", "expect": { "document": "credit-terms", "line": 5 } },
+	{ "company": "megamart", "question": "How many holidays do employees get each year?", "expect": "abstain" }
+]

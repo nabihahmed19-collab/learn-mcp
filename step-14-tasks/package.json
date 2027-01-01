@@ -1,0 +1,55 @@
+{
+	"name": "learn-mcp-step-14",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "npm run build:widgets && cf dev --mode dev",
+		"build": "npm run build:widgets && cf build",
+		"build:widgets": "node --experimental-strip-types scripts/build-widgets.ts",
+		"deploy": "npm run build:widgets && cf deploy",
+		"deploy:first": "npm run build:widgets && cf deploy --secrets-file .dev.vars.production.json",
+		"test": "npm run build:widgets && vitest run",
+		"typecheck": "cf workers types && tsc && tsc -p tsconfig.widgets.json",
+		"auth:generate": "npx auth@1.7.32 generate --config scripts/auth.cli.ts --yes --output migrations/0001_sign_in.sql",
+		"db:local": "cf d1 migrations apply 223ed189-5a44-4df8-a3fd-6c5a9f633ee7 --local",
+		"db:migrate": "node --env-file=.dev.vars --experimental-strip-types scripts/migrate-neon.ts",
+		"db:connector": "node --env-file=.dev.vars --experimental-strip-types scripts/connector-password.ts",
+		"db:hyperdrive": "node --experimental-strip-types scripts/make-hyperdrive.ts",
+		"db:demo": "node --env-file=.dev.vars --experimental-strip-types scripts/give-demo-data.ts",
+		"embed": "node --env-file=.dev.vars --experimental-strip-types scripts/embed.ts",
+		"eval:retrieval": "node --env-file=.dev.vars --experimental-strip-types scripts/eval-retrieval.ts",
+		"explain": "node --env-file=.dev.vars --experimental-strip-types scripts/explain.ts"
+	},
+	"dependencies": {
+		"@better-auth/cimd": "1.7.32",
+		"@better-auth/mcp": "1.7.32",
+		"@better-auth/oauth-provider": "1.7.32",
+		"@modelcontextprotocol/client": "^2.4.0",
+		"@modelcontextprotocol/core": "^2.4.0",
+		"@modelcontextprotocol/ext-apps": "^2.2.0",
+		"@modelcontextprotocol/server": "2.4.0",
+		"agents": "0.36.0",
+		"better-auth": "1.7.32",
+		"pg": "8.23.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.3",
+		"@cloudflare/vitest-plugin": "1.13.2",
+		"@types/node": "26.6.12",
+		"@types/pg": "8.23.1",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.4.0",
+		"cf": "1.4.0",
+		"typescript": "7.0.2",
+		"vite": "8.4.2",
+		"vite-plugin-singlefile": "^2.3.4",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+	}
+}

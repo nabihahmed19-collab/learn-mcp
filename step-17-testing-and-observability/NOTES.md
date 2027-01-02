@@ -23,7 +23,7 @@ BROKEN: rule 1a (only the tenant module loads the database driver)
 
 * Would a test or an eval notice a changed tool description? An eval. The code didn't change, so the tests still pass. An eval tests how the AI behaves with real user messages, so it catches that Claude stopped picking `get_sales_summary`.
 * Evals: I have no paid Claude API credits, so I run the 30 messages by hand in Claude and ChatGPT.
-* Browser check: I chose Claude's own browser, because it is fast to start and needs nothing to install. I ran out of time for it, so I used my own screenshots of the live apps. `VERIFICATION.md` says so.
+* Browser check: I chose Claude's own browser, because it is fast to start and needs nothing to install. Claude opened my live chats there and read them. It may not click or type on claude.ai, so I typed the questions myself.
 
 ## Results
 

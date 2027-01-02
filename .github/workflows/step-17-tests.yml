@@ -42,10 +42,20 @@ jobs:
       # The fastest check comes first: a crossed boundary stops the run at once.
       - name: Architecture check
         run: bash scripts/check-architecture.sh
+      # The image's own user is a superuser, whom no permission can stop, so the isolation tests would
+      # fail. On Neon the owner is a normal role, so the throwaway databases get a normal owner too.
+      - name: Make a database owner like the one on Neon
+        env:
+          PGPASSWORD: ci-only
+        run: |
+          for port in 5432 5433; do
+            psql -h localhost -p $port -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE app_owner LOGIN CREATEROLE BYPASSRLS PASSWORD 'ci-only'" -c "CREATE DATABASE stockroom OWNER app_owner"
+            psql -h localhost -p $port -U postgres -d stockroom -v ON_ERROR_STOP=1 -c "CREATE EXTENSION vector WITH SCHEMA public"
+          done
       - name: Point the tests at the throwaway databases
         run: |
-          echo 'DATABASE_URL="postgres://postgres:ci-only@localhost:5432/postgres"' > .dev.vars
-          echo 'ENTERPRISE_DATABASE_URL="postgres://postgres:ci-only@localhost:5433/postgres"' >> .dev.vars
+          echo 'DATABASE_URL="postgres://app_owner:ci-only@localhost:5432/stockroom"' > .dev.vars
+          echo 'ENTERPRISE_DATABASE_URL="postgres://app_owner:ci-only@localhost:5433/stockroom"' >> .dev.vars
       - run: npm run db:migrate
       # The tests connect as the server's own role, so row-level security applies to them too.
       - run: npm run db:connector

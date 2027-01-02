@@ -1,0 +1,15 @@
+One live tool call from Claude: "Which customers have never ordered from us?"
+2 January 2027, 11:55:40 UTC, step 17 server, tool get_sales_summary, outcome done.
+Read with: npx cf o11y telemetry query (company ID, user ID and addresses left out)
+
+Span                     Starts at   Takes      What it is
+POST                          0 ms   1991 ms    the whole request from Claude to /mcp
+  d1_all                      0 ms    237 ms    sign-in check in D1
+  d1_first                  237 ms    233 ms    sign-in check in D1
+  ratelimit_run             470 ms      0 ms    the limit on calls
+  tool get_sales_summary    470 ms   1521 ms    the tool, from its checks to its answer
+    neon transaction        470 ms   1521 ms    one transaction for one company
+      connect               470 ms   1521 ms    the connection to Neon
+
+The slowest part is the database: 1521 of 1991 ms.
+The same trace has the log line "Neon connection error, code: unknown", although the call finished normally.

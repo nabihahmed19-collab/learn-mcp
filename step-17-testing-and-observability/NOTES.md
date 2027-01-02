@@ -34,7 +34,7 @@ BROKEN: rule 1a (only the tenant module loads the database driver)
 
 How to run: `npm install`, `npm run dev`, `npm test`, `npm run check:architecture`, `npm run oracle`, `npm run deploy`.
 
-Screenshots: `claude.png`, `chatgpt.png`, `ci.png`.
+Screenshots: `claude.png`, `chatgpt.png`, `ci.png` (the passing tests), `evals.png` (the eval results) and `trace.png` (drawn from the real trace in `verification/trace.txt`).
 
 ## My two reasons
 
@@ -45,6 +45,6 @@ Screenshots: `claude.png`, `chatgpt.png`, `ci.png`.
 
 What I learned: testing and observation.
 
-What was hard: getting the answers right.
+What was hard: getting the answers right. I got past it by doing it manually and looking at the data of the sales report.
 
 What I will learn next on my own: to create my own product like this.

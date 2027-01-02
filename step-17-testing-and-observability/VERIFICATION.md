@@ -20,8 +20,9 @@
 ## What failed and what I changed
 
 * One test about sales reports ran out of time at 60 seconds. It needs about 56, because every question to the database takes about 180 ms from this computer. The limit is now 120 seconds. The test itself did not change.
-* The first test run on GitHub failed in two tests. Its database user was a superuser, whom no permission can stop, and on Neon the owner is a normal role. The CI file now makes a normal owner. The server and the tests did not change.
+* The first test run on GitHub failed in two tests. Its database user was a superuser, whom no permission can stop, and on Neon the owner is a normal role. The CI file now makes a normal owner. The server and the tests did not change, and the second run passed.
 * The order form always opens empty, because `open_order_form` takes no input. Claude told the user that it was filled in. I did not change this yet. The user still has to check the form before saving.
+* The live trace has the log line "Neon connection error, code: unknown", although the call finished normally. I have not found the cause yet (`verification/trace.txt`).
 * Claude never used `answer_business_question`. I gave it a clearer description. ChatGPT had already used it. Claude still did not use it after the change.
 
 ## What this does not prove

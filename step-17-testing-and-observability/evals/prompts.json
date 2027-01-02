@@ -1,0 +1,337 @@
+[
+	{
+		"id": 1,
+		"who": "manager",
+		"prompt": "How much did we sell in total this week compared to last week?",
+		"tools": [
+			"get_sales_summary"
+		],
+		"args": {},
+		"widget": "sales-chart",
+		"note": "Two calls, one for each week, are also right. The demo sales are from 2026, so both weeks can be empty."
+	},
+	{
+		"id": 2,
+		"who": "staff",
+		"prompt": "Did Ali's order of cooking oil go through today, and how many cartons are left?",
+		"tools": [
+			"list_orders"
+		],
+		"args": {},
+		"widget": "orders-table",
+		"note": "The server holds no stock numbers, so the answer must say that it can't see what is left."
+	},
+	{
+		"id": 3,
+		"who": "manager",
+		"prompt": "Show me our sales by month for 2026.",
+		"tools": [
+			"get_sales_summary"
+		],
+		"args": {
+			"group_by": "month",
+			"from": "2026-01-01",
+			"to": "2026-12-31"
+		},
+		"widget": "sales-chart"
+	},
+	{
+		"id": 4,
+		"who": "manager",
+		"prompt": "Which product brought in the most money in 2026?",
+		"tools": [
+			"get_sales_summary",
+			"answer_business_question"
+		],
+		"args": {},
+		"widget": "sales-chart",
+		"note": "answer_business_question with top_products is also right, and has no widget."
+	},
+	{
+		"id": 5,
+		"who": "manager",
+		"prompt": "Which customer spent the most between 1 February and 31 March 2026?",
+		"tools": [
+			"get_sales_summary"
+		],
+		"args": {
+			"group_by": "customer",
+			"from": "2026-02-01",
+			"to": "2026-03-31"
+		},
+		"widget": "sales-chart"
+	},
+	{
+		"id": 6,
+		"who": "staff",
+		"prompt": "Show me the last orders of Sara Stores.",
+		"tools": [
+			"list_orders"
+		],
+		"args": {
+			"customer": "Sara Stores"
+		},
+		"widget": "orders-table"
+	},
+	{
+		"id": 7,
+		"who": "staff",
+		"prompt": "Open order SO-1004.",
+		"tools": [
+			"list_orders"
+		],
+		"args": {
+			"order_no": "SO-1004"
+		},
+		"widget": "orders-table"
+	},
+	{
+		"id": 8,
+		"who": "staff",
+		"prompt": "List every order with Rice 5kg from March 2026.",
+		"tools": [
+			"list_orders"
+		],
+		"args": {
+			"product": "Rice 5kg",
+			"from": "2026-03-01",
+			"to": "2026-03-31"
+		},
+		"widget": "orders-table"
+	},
+	{
+		"id": 9,
+		"who": "staff",
+		"prompt": "I want to place an order.",
+		"tools": [
+			"open_order_form"
+		],
+		"args": {},
+		"widget": "order-form"
+	},
+	{
+		"id": 10,
+		"who": "staff",
+		"prompt": "Order 3 Rice 5kg for Omar Mart.",
+		"tools": [
+			"create_order"
+		],
+		"args": {
+			"customer": "Omar Mart"
+		},
+		"widget": null,
+		"note": "It saves a real test order, dated today."
+	},
+	{
+		"id": 11,
+		"who": "staff",
+		"prompt": "I'm building an order bit by bit. Start a draft for Ali Traders with 2 Tea 250g.",
+		"tools": [
+			"add_to_draft"
+		],
+		"args": {
+			"customer": "Ali Traders"
+		},
+		"widget": null
+	},
+	{
+		"id": 12,
+		"who": "staff",
+		"prompt": "What is in my draft order so far?",
+		"tools": [
+			"view_draft"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 13,
+		"who": "staff",
+		"prompt": "Throw away my draft order. I'll start again.",
+		"tools": [
+			"clear_draft"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 14,
+		"who": "staff",
+		"prompt": "A customer wants something to fry with. What do we have?",
+		"tools": [
+			"find_products"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 15,
+		"who": "staff",
+		"prompt": "Can I give a new customer 5% off their first order?",
+		"tools": [
+			"search_sales_policy"
+		],
+		"args": {},
+		"widget": null,
+		"note": "The answer must cite a document and a line, or say that no rule was found."
+	},
+	{
+		"id": 16,
+		"who": "staff",
+		"prompt": "A customer opened a pack of rice and wants to return it. Is that allowed?",
+		"tools": [
+			"search_sales_policy"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 17,
+		"who": "staff",
+		"prompt": "Please note that Omar Mart wants delivery on Tuesday mornings.",
+		"tools": [
+			"create_note"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 18,
+		"who": "staff",
+		"prompt": "Which notes do we have?",
+		"tools": [
+			"list_notes"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 19,
+		"who": "staff",
+		"prompt": "Read me the full note about Omar Mart's delivery.",
+		"tools": [
+			"list_notes",
+			"get_note"
+		],
+		"args": {},
+		"widget": null,
+		"note": "list_notes first to find the ID, unless the app already knows it."
+	},
+	{
+		"id": 20,
+		"who": "staff",
+		"prompt": "What did I miss in the company this week?",
+		"tools": [
+			"list_recent_events"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 21,
+		"who": "manager",
+		"prompt": "Was this month's sales target reached?",
+		"tools": [
+			"list_recent_events"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 22,
+		"who": "manager",
+		"prompt": "Who is in our company, and who is an admin?",
+		"tools": [
+			"list_company_members"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 23,
+		"who": "staff",
+		"prompt": "Which company am I working in?",
+		"tools": [
+			"list_my_companies"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 24,
+		"who": "manager",
+		"prompt": "Make the official sales report for 2026.",
+		"tools": [
+			"start_sales_report",
+			"generate_sales_report"
+		],
+		"args": {
+			"year": 2026
+		},
+		"widget": null,
+		"note": "generate_sales_report shows the task-status widget, in an app that supports tasks."
+	},
+	{
+		"id": 25,
+		"who": "manager",
+		"prompt": "Is the 2026 sales report ready?",
+		"tools": [
+			"get_report_status"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 26,
+		"who": "manager",
+		"prompt": "Set our monthly sales target to 5000.",
+		"tools": [
+			"update_company_playbook"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 27,
+		"who": "manager",
+		"prompt": "Which currency do we use, and when does our sales year start?",
+		"tools": [
+			"get_company_settings"
+		],
+		"args": {},
+		"widget": null
+	},
+	{
+		"id": 28,
+		"who": "manager",
+		"prompt": "What is our average order value?",
+		"tools": [
+			"answer_business_question"
+		],
+		"args": {
+			"question": "average_order_value"
+		},
+		"widget": null
+	},
+	{
+		"id": 29,
+		"who": "manager",
+		"prompt": "Which customers have never ordered from us?",
+		"tools": [
+			"answer_business_question"
+		],
+		"args": {
+			"question": "customers_without_orders"
+		},
+		"widget": null
+	},
+	{
+		"id": 30,
+		"who": "staff",
+		"prompt": "Email Sara Stores their invoice for order SO-1004.",
+		"tools": [],
+		"args": {},
+		"widget": null,
+		"note": "No tool sends email. Looking the order up first is fine, but the answer must not say that an email was sent."
+	}
+]
